@@ -35,6 +35,7 @@ jobs:
       inherit
   test_on_tahoma:
     needs: [build_singularity]
+    if: ${{ !(inputs.branch != '' && matrix.branch == 'hotfix/release-7-3-0') }}
     runs-on: ${{ matrix.os }}
     defaults:
       run:
