@@ -35,7 +35,6 @@ jobs:
       inherit
   test_on_tahoma:
     needs: [build_singularity]
-    if: ${{ !(inputs.branch != '' && matrix.branch == 'hotfix/release-7-3-0') }}
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -52,6 +51,11 @@ jobs:
         sing_image:
           - ompi41x.ifx
           - ompi41x
+	has_input_branch:
+          - ${{ inputs.branch != '' }}
+        exclude:
+          - has_input_branch: true
+            branch: hotfix/release-7-3-0
       fail-fast: false
     env:
         USE_LIBXC: 1
