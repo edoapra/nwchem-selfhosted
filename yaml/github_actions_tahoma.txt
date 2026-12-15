@@ -45,7 +45,7 @@ jobs:
       matrix:
         os:
           - [self-hosted, centos7]
-        branch: ${{ fromJSON(inputs.branch != '' && format('["{0}"]', inputs.branch) || '["hotfix/release-7-3-0", ""]') }}
+        branch: ${{ fromJSON(inputs.branch && format('["{0}"]', inputs.branch) || '["hotfix/release-7-3-0", ""]') }}
         sing_image:
           - ompi41x.ifx
           - ompi41x
