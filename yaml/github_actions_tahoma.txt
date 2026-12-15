@@ -51,7 +51,7 @@ jobs:
         sing_image:
           - ompi41x.ifx
           - ompi41x
-	has_input_branch:
+        has_input_branch:
           - ${{ inputs.branch != '' }}
         exclude:
           - has_input_branch: true
